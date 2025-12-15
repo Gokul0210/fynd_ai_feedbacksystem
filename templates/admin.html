@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<div class="container-fluid px-5 mt-4">
+    <h3 class="mb-4">📊 Admin Dashboard</h3>
+
+    <div class="table-responsive admin-table">
+        <table class="table table-bordered table-hover">
+            <thead>
+                <tr>
+                    <th>Time</th>
+                    <th>Rating</th>
+                    <th>Review</th>
+                    <th>AI Summary</th>
+                    <th>Recommended Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in records %}
+                <tr>
+                    <td>{{ row.timestamp }}</td>
+                    <td>
+                        <span class="badge bg-primary badge-rating">
+                            ⭐ {{ row.user_rating }}
+                        </span>
+                    </td>
+                    <td>{{ row.user_review }}</td>
+                    <td>{{ row.ai_summary }}</td>
+                    <td>{{ row.ai_action }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>
